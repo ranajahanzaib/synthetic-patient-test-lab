@@ -1,0 +1,44 @@
+[project]
+name = "fhir-workbench"
+version = "0.1.0"
+description = "Local-first synthetic FHIR conformance and regression workbench"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rana Jahanzaib" }]
+requires-python = ">=3.12"
+dependencies = ["fastapi", "uvicorn[standard]", "pydantic", "typer", "httpx", "orjson"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Framework :: FastAPI",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+[project.urls]
+Homepage = "https://github.com/ranajahanzaib/synthetic-patient-test-lab"
+Repository = "https://github.com/ranajahanzaib/synthetic-patient-test-lab"
+Issues = "https://github.com/ranajahanzaib/synthetic-patient-test-lab/issues"
+
+[project.scripts]
+fhir-workbench = "fhir_workbench.cli:app"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+package-dir = {"" = "services/api"}
+
+[tool.setuptools.packages.find]
+where = ["services/api"]
+
+[dependency-groups]
+dev = ["pytest", "hypothesis"]
+
+[tool.pytest.ini_options]
+pythonpath = ["services/api"]
+testpaths = ["tests"]
