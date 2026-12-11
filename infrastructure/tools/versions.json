@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "synthea.jar": {
+      "repository": "https://github.com/synthetichealth/synthea",
+      "release": "master-branch-latest",
+      "published_at": "2026-11-25T14:39:49Z",
+      "url": "https://github.com/synthetichealth/synthea/releases/download/master-branch-latest/synthea-with-dependencies.jar",
+      "bytes": 197026845,
+      "sha256": "1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f",
+      "commit": "0857400eacbbecc5a67c7d05740efa227d22db39"
+    },
+    "validator_cli.jar": {
+      "repository": "https://github.com/hapifhir/org.hl7.fhir.core",
+      "release": "7.0.10",
+      "published_at": "2026-12-09T05:23:04Z",
+      "url": "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.10/validator_cli.jar",
+      "bytes": 205987178,
+      "sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37"
+    }
+  },
+  "resolved_at": "2026-12-09T09:52:15.435411+00:00"
+}
