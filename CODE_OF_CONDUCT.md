@@ -58,10 +58,8 @@ representative at an online or offline event.
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+Report conduct concerns privately through the repository's [GitHub Security Advisories](https://github.com/ranajahanzaib/synthetic-patient-test-lab/security/advisories/new) form. Include only the information needed to describe the incident; do not share another person's private information publicly.
+Reports will be reviewed promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

@@ -1,46 +1,36 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions are welcome. Issues and pull requests should describe the change, its motivation, and any user-visible behavior.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Requirements are listed in the [README](README.md). From a fresh checkout:
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```bash
+make setup
+docker compose up -d
+make dev
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+`make setup` installs the locked Python and JavaScript dependencies, creates an ignored `.env` with a unique local database password, and downloads the official Synthea and HL7 Validator tools when they are missing. Generated populations, validator output, and database volumes are local artifacts.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Changes
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+- Keep all generated healthcare data synthetic. Do not add real patient records, credentials, or private data to issues, pull requests, fixtures, or commits.
+- Preserve the configured FHIR R4 4.0.1 and US Core 6.1.0 targets unless a change explicitly updates the documented standards baseline.
+- Keep reported conformance and readiness results tied to recorded evidence. Represent skipped, unavailable, and inconclusive checks distinctly.
+- Add or update documentation when behavior, setup, supported standards, or limitations change.
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+## Before opening a pull request
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+```bash
+make test
+pnpm --dir apps/web build
+docker compose config --quiet
+```
 
-6. **Push Changes**: Push your changes to your fork:
+Pull requests should summarize the change, list verification performed, and link related issues when applicable. Include migration or compatibility notes for breaking changes.
 
-   ```bash
-   git push origin feature-name
-   ```
+## Security reports
 
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Do not publish vulnerability details or credentials in an issue. Follow the private reporting process in [SECURITY.md](.github/SECURITY.md).
